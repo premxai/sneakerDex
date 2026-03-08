@@ -7,6 +7,7 @@
     "icon": "./assets/icon.png",
     "scheme": "sneakerdex",
     "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
@@ -17,20 +18,23 @@
       "bundleIdentifier": "com.sneakerdex.app",
       "infoPlist": {
         "NSCameraUsageDescription": "Scan your sneakers to identify them and add them to your collection",
-        "NSPhotoLibraryUsageDescription": "Choose a photo of your sneaker to identify it"
+        "NSPhotoLibraryUsageDescription": "Choose a photo of your sneaker to identify it",
+        "NSPhotoLibraryAddUsageDescription": "Save sneaker photos to your library"
       }
     },
     "android": {
       "package": "com.sneakerdex.app",
       "adaptiveIcon": {
         "backgroundColor": "#0a0a0a",
-        "foregroundImage": "./assets/icon.png"
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "permissions": [
-        "CAMERA",
-        "READ_EXTERNAL_STORAGE",
-        "WRITE_EXTERNAL_STORAGE",
-        "READ_MEDIA_IMAGES"
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES"
       ]
     },
     "web": {

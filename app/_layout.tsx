@@ -4,6 +4,7 @@ import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useAuth } from '../src/hooks/useAuth';
+import { ErrorBoundary } from '../src/components/ui/ErrorBoundary';
 
 function AuthGuard({ children }: { children: React.ReactNode }) {
   const { session, loading } = useAuth();
@@ -28,6 +29,7 @@ function AuthGuard({ children }: { children: React.ReactNode }) {
 export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
+      <ErrorBoundary>
       <StatusBar style="light" />
       <AuthGuard>
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#0a0a0a' } }}>
@@ -45,6 +47,7 @@ export default function RootLayout() {
           />
         </Stack>
       </AuthGuard>
+      </ErrorBoundary>
     </GestureHandlerRootView>
   );
 }
